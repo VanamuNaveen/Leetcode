@@ -1,16 +1,18 @@
 class Solution:
     def findCircleNum(self, e: List[List[int]]) -> int:
-        c = 0
+        n = len(e)
+        q = deque()
         visited = set()
-        for i in range(len(e)):
+        ans = 0
+        for i in range(n):
             if i not in visited:
+                ans+=1
+                q.append(i)
                 visited.add(i)
-                q = deque([i])
-                c+=1
                 while q:
                     a = q.popleft()
-                    for i in range(len(e)):
-                        if e[a][i]==1 and i not in visited:
-                            visited.add(i)
-                            q.append(i)
-        return c                
+                    for j in range(n):
+                        if j not in visited and e[a][j]==1:
+                            q.append(j)
+                            visited.add(j)
+        return ans
